@@ -101,7 +101,11 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
       images: ["/images/portfolioCover.webp"],
     },
     icons: {
-      icon: "/fav.png",
+      icon: [
+        { url: "/images/my%20logo/ov-logo.svg", type: "image/svg+xml" },
+        { url: "/images/my%20logo/ov-logo-32.png", sizes: "32x32", type: "image/png" },
+      ],
+      apple: "/images/my%20logo/ov-logo-180.png",
     },
   };
 }
