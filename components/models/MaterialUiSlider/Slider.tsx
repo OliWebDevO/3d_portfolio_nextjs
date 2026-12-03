@@ -13,6 +13,7 @@ import type { SwiperOptions } from 'swiper/types';
 import '@/app/globals.css';
 import TitleHeader from '@/components/TitleHeader';
 import { useTranslation } from '@/hooks/useTranslation';
+import AutoplayVideo, { projectVideos } from '@/components/AutoplayVideo';
 
 const images = [
   { src: '/images/felix/felix_cover.webp', mobileSrc: '/images/slider-mobile/felix.webp', label: 'Félix Zurstrassen', slug: 'felix-zurstrassen' },
@@ -122,23 +123,35 @@ export default function Slider() {
             {(isMobile ? images.filter(img => img.mobileSrc) : images).map((img, idx) => (
               <div className="swiper-slide" key={idx}>
                 <div className="swiper-material-wrapper">
-                  <div className="swiper-material-content">
-                    <img
-                      className="demo-material-image"
-                      data-swiper-material-scale="1.25"
-                      src={isMobile && img.mobileSrc ? img.mobileSrc : img.src}
-                      alt={img.label}
-                      loading="lazy"
-                      decoding="async"
-                      draggable={false}
-                    />
-                    <Link
-                      href={`/${locale}/projects/${img.slug}`}
-                      className="demo-material-label swiper-material-animate-opacity"
-                    >
-                      {img.label}
-                    </Link>
-                  </div>
+                  <AutoplayVideo
+                    name={projectVideos[img.slug]}
+                    variant={isMobile ? 'mobile' : 'desktop'}
+                    className="demo-material-image"
+                    toggleClassName="top-20 left-4 md:top-4 md:left-auto md:right-4"
+                    scale="1.25"
+                  >
+                    {(video, toggle) => (
+                      <div className="swiper-material-content">
+                        <img
+                          className="demo-material-image"
+                          data-swiper-material-scale="1.25"
+                          src={isMobile && img.mobileSrc ? img.mobileSrc : img.src}
+                          alt={img.label}
+                          loading="lazy"
+                          decoding="async"
+                          draggable={false}
+                        />
+                        {video}
+                        <Link
+                          href={`/${locale}/projects/${img.slug}`}
+                          className="demo-material-label swiper-material-animate-opacity"
+                        >
+                          {img.label}
+                        </Link>
+                        {toggle}
+                      </div>
+                    )}
+                  </AutoplayVideo>
                 </div>
               </div>
             ))}

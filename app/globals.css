@@ -819,3 +819,29 @@ section {
 .card:hover::before {
   opacity: 1;
 }
+
+/* Pause/play button over project header videos (AutoplayVideo) */
+.video-toggle {
+  position: absolute;
+  z-index: 10;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 9999px;
+  color: #fff;
+  background: rgb(0 0 0 / 0.6);
+  border: 1px solid rgb(255 255 255 / 0.5);
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.video-toggle:hover {
+  background: rgb(0 0 0 / 0.85);
+}
+
+.video-toggle:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}

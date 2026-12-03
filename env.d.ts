@@ -229,6 +229,8 @@ interface CommonTranslations {
   scrollToTop: string;
   previous: string;
   next: string;
+  pauseVideo: string;
+  playVideo: string;
   rights: string;
 }
 

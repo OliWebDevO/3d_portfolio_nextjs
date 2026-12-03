@@ -425,6 +425,8 @@ const translations = {
       scrollToTop: "Scroll to top",
       previous: "Previous",
       next: "Next",
+      pauseVideo: "Pause video",
+      playVideo: "Play video",
       rights: "All rights reserved.",
     }
   },
@@ -551,6 +553,8 @@ const translations = {
       scrollToTop: "Retour en haut",
       previous: "Précédent",
       next: "Suivant",
+      pauseVideo: "Mettre la vidéo en pause",
+      playVideo: "Lire la vidéo",
       rights: "Tous droits réservés.",
     }
   },

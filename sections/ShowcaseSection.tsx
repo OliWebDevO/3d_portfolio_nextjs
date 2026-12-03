@@ -6,6 +6,7 @@ import { useGSAP } from "@gsap/react";
 import Link from "next/link";
 import Image from "next/image";
 import TitleHeader from "@/components/TitleHeader";
+import AutoplayVideo, { projectVideos } from "@/components/AutoplayVideo";
 import { useTranslation } from "@/hooks/useTranslation";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -64,31 +65,44 @@ const ShowcaseSection = () => {
             {/* LEFT : First two projects */}
             <div className="first-project-wrapper xl:w-[60%] w-full mb-10 xl:mb-0 flex flex-col gap-10">
               {leftProjects.map((project, idx) => (
-                <Link
+                <AutoplayVideo
                   key={project.slug}
-                  href={`/${locale}/projects/${project.slug}`}
-                  className="project-card group flex-1 rounded-xl transition-transform duration-300"
+                  name={projectVideos[project.slug]}
+                  variant="desktop"
+                  className="absolute inset-3 w-[calc(100%-1.5rem)] h-[calc(100%-1.5rem)] rounded-xl object-cover"
+                  toggleClassName="top-6 right-6"
                 >
-                  <div
-                    ref={el => { cardRefs.current[idx] = el; }}
-                    className="image-wrapper card-border card-inverted card-frame group relative overflow-hidden rounded-xl p-3"
-                  >
-                    <Image
-                      src={project.image}
-                      alt={project.title}
-                      width={1800}
-                      height={1200}
-                      quality={80}
-                      sizes="(max-width: 768px) 100vw, 60vw"
-                      loading="lazy"
-                      className="rounded-xl object-cover main-img w-full"
-                    />
+                  {(video, toggle) => (
+                    <div className="relative flex-1 flex flex-col">
+                      <Link
+                        href={`/${locale}/projects/${project.slug}`}
+                        className="project-card group flex-1 rounded-xl transition-transform duration-300"
+                      >
+                        <div
+                          ref={el => { cardRefs.current[idx] = el; }}
+                          className="image-wrapper card-border card-inverted card-frame group relative overflow-hidden rounded-xl p-3"
+                        >
+                          <Image
+                            src={project.image}
+                            alt={project.title}
+                            width={1800}
+                            height={1200}
+                            quality={80}
+                            sizes="(max-width: 768px) 100vw, 60vw"
+                            loading="lazy"
+                            className="rounded-xl object-cover main-img w-full"
+                          />
+                          {video}
+                          </div>
+                        <div className="text-content flex flex-col justify-center mt-4">
+                          <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold">{t.projects[project.slug].title}</h2>
+                          <p className="text-th-muted md:text-xl mt-4">{t.projects[project.slug].description}</p>
+                        </div>
+                      </Link>
+                      {toggle}
                     </div>
-                  <div className="text-content flex flex-col justify-center mt-4">
-                    <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold">{t.projects[project.slug].title}</h2>
-                    <p className="text-th-muted md:text-xl mt-4">{t.projects[project.slug].description}</p>
-                  </div>
-                </Link>
+                  )}
+                </AutoplayVideo>
               ))}
             </div>
             {/* RIGHT : Other projects stacked */}
