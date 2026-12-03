@@ -91,9 +91,6 @@
 }
 
 /* Light mode: gradient/colored text becomes solid dark */
-[data-theme="light"] .navbar:not(.menu-open) .logo > span {
-  color: var(--color-text) !important;
-}
 [data-theme="light"] .hero-text .slide .wrapper > span > span:last-child {
   color: var(--color-text) !important;
 }
@@ -844,4 +841,27 @@ section {
 .video-toggle:focus-visible {
   outline: 2px solid #fff;
   outline-offset: 2px;
+}
+
+/* Navbar logo: one file per theme */
+.logo-img {
+  display: block;
+  width: 40px;
+  height: 40px;
+}
+
+[data-theme="light"] .logo-img--dark,
+[data-theme="dark"] .logo-img--light {
+  display: none;
+}
+
+/* Contact overlay inverts the background: show the other theme's logo */
+[data-theme="light"] .logo[data-inverted="true"] .logo-img--light,
+[data-theme="dark"] .logo[data-inverted="true"] .logo-img--dark {
+  display: none;
+}
+
+[data-theme="light"] .logo[data-inverted="true"] .logo-img--dark,
+[data-theme="dark"] .logo[data-inverted="true"] .logo-img--light {
+  display: block;
 }

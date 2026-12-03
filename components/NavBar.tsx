@@ -9,31 +9,6 @@ import LanguageSwitcher from './LanguageSwitcher'
 import ThemeToggle from './ThemeToggle'
 import { usePathname, useRouter } from "next/navigation"
 
-// Pre-computed gradient colors for "Oliver Van Droogenbroeck" (25 chars)
-// Matches the 3 service card icon colors: Sur Mesure → Partenariat → Résultats
-const logoName = 'Oliver Van Droogenbroeck'
-const logoColors = logoName.split('').map((_, i) => {
-    const t = i / (logoName.length - 1)
-    // pink → purple → blue (service card icon gradients)
-    const r1 = 251, g1 = 180, b1 = 208 // #fbb4d0 (Résultats Durables)
-    const r2 = 196, g2 = 181, b2 = 253 // #c4b5fd (Sur Mesure)
-    const r3 = 147, g3 = 197, b3 = 253 // #93c5fd (Partenariat Transparent)
-    let r, g, b
-    if (t < 0.5) {
-        const p = t * 2
-        r = Math.round(r1 + (r2 - r1) * p)
-        g = Math.round(g1 + (g2 - g1) * p)
-        b = Math.round(b1 + (b2 - b1) * p)
-    } else {
-        const p = (t - 0.5) * 2
-        r = Math.round(r2 + (r3 - r2) * p)
-        g = Math.round(g2 + (g3 - g2) * p)
-        b = Math.round(b2 + (b3 - b2) * p)
-    }
-    return `rgb(${r},${g},${b})`
-})
-
-
 // Nav link hover colors — matches stepGradients "from" colors in StepsSection
 const navHoverColors = [
     '#a78bfa', // soft purple
@@ -516,14 +491,10 @@ const NavBar = () => {
                 // Clear GSAP inline styles so CSS classes take control again
                 if (headerRef.current) gsap.set(headerRef.current, { clearProps: 'backgroundColor' })
                 if (desktopNavRef.current) gsap.set(desktopNavRef.current, { clearProps: 'all' })
-                // Clear logo letter styles + restore white color
+                // Clear logo slide styles + back to the theme's logo
                 if (logoRef.current) {
-                    const logoLetters = logoRef.current.querySelectorAll('span')
-                    gsap.set(logoLetters, { clearProps: 'all' })
-                    // Restore gradient colors per letter
-                    logoLetters.forEach((span, i) => {
-                        (span as HTMLElement).style.color = logoColors[i]
-                    })
+                    gsap.set(logoRef.current.querySelectorAll('span'), { clearProps: 'all' })
+                    logoRef.current.dataset.inverted = 'false'
                 }
                 // Clear any leftover success animation styles for next open
                 gsap.set(
@@ -563,15 +534,14 @@ const NavBar = () => {
             tl.to(desktopNavRef.current, { y: -30, opacity: 0, duration: 0.35, ease: "power3.in" }, 0.05)
         }
 
-        // Logo letters slide down to hide, then change color to black
+        // Logo slides down to hide
         if (logoRef.current) {
             const logoLetters = logoRef.current.querySelectorAll('span')
             if (logoLetters.length > 0) {
                 tl.to(logoLetters, { y: '100%', duration: 0.3, ease: "power3.in" }, 0)
             }
-            // Override logo span colors to black for contact overlay
-            const logoSpans = logoRef.current.querySelectorAll('span')
-            tl.to(logoSpans, { color: 'var(--color-overlay-text)', duration: 0.01 }, 0.35)
+            // While hidden, swap to the other theme's logo: the overlay background is inverted
+            tl.set(logoRef.current, { attr: { 'data-inverted': 'true' } }, 0.35)
         }
 
         // Blob scales up organically
@@ -828,6 +798,7 @@ const NavBar = () => {
 
                     <Link
                         ref={logoRef}
+                        data-inverted="false"
                         className={`logo ${isHomePage ? 'hidden md:block' : 'hidden md:block'} overflow-hidden`}
                         href={base}
                         onClick={(e) => {
@@ -865,9 +836,10 @@ const NavBar = () => {
                             }
                         }}
                     >
-                        {logoName.split('').map((letter, i) => (
-                            <span key={i} className="inline-block" style={{ color: logoColors[i] }}>{letter === ' ' ? '\u00A0' : letter}</span>
-                        ))}
+                        <span className="block">
+                            <Image src="/images/my%20logo/ov-logo.svg" alt="Oliver Van Droogenbroeck" width={40} height={40} unoptimized loading="eager" className="logo-img logo-img--light" />
+                            <Image src="/images/my%20logo/ov-logo-dark.svg" alt="Oliver Van Droogenbroeck" width={40} height={40} unoptimized loading="eager" className="logo-img logo-img--dark" />
+                        </span>
                     </Link>
                     <nav ref={desktopNavRef} className="desktop">
                         <ul>
