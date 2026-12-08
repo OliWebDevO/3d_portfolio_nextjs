@@ -321,14 +321,20 @@ section {
 
   /* Home product cards link to the service pages: lift on hover / keyboard focus.
      `top` (the card is position: relative) because GSAP writes inline transform/translate on .product-card */
-  .product-card {
+  /* :not(:hover) only raises specificity: the generic .card transition (border-color only, unlayered,
+     further down) would otherwise replace this one and the card would snap back on mouse leave */
+  .product-card:not(:hover) {
     top: 0;
-    transition: top 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease;
+    /* Settling back: slower, soft in-out so the card lands gently; the shadow fades a touch quicker */
+    transition: top 0.9s cubic-bezier(0.45, 0, 0.2, 1), box-shadow 0.7s cubic-bezier(0.33, 1, 0.68, 1),
+      border-color 1s ease-in-out;
   }
   .product-card:hover,
   .product-card:has(.product-card__link:focus-visible) {
     top: -8px;
     box-shadow: 0 24px 48px -24px rgba(167, 139, 250, 0.55);
+    /* Rising: soft start (no snap), long glide; the shadow trails slightly behind the lift */
+    transition: top 0.75s cubic-bezier(0.3, 0.7, 0.2, 1), box-shadow 0.9s cubic-bezier(0.33, 1, 0.68, 1) 0.08s;
   }
   .product-card:has(.product-card__link:focus-visible) {
     outline: 2px solid #a78bfa;
@@ -349,13 +355,14 @@ section {
     translate: 6px 0;
   }
   @media (prefers-reduced-motion: reduce) {
-    .product-card,
+    .product-card:not(:hover),
     .product-card__more svg {
       transition: none;
     }
     .product-card:hover,
     .product-card:has(.product-card__link:focus-visible) {
       top: 0;
+      transition: none;
     }
     .product-card:hover .product-card__more svg {
       translate: none;
