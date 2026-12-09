@@ -1,6 +1,7 @@
 import './globals.css'
 import Link from 'next/link'
 import type { Metadata } from 'next'
+import { themeInitScript } from '@/constants/theme'
 
 export const metadata: Metadata = {
   title: '404 | Oliver Van Droogenbroeck',
@@ -8,7 +9,10 @@ export const metadata: Metadata = {
 
 export default function GlobalNotFound() {
   return (
-    <html lang="fr" data-theme="dark">
+    <html lang="fr" data-theme="light" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
       <body>
         <div className="min-h-screen flex flex-col items-center justify-center">
           <h1 className="text-4xl font-bold mb-4">404</h1>

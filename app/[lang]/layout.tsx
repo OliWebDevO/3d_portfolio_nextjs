@@ -7,6 +7,7 @@ import { ThemeProvider } from '@/contexts/ThemeContext';
 import ScrollToTop from '@/components/ScrollToTop';
 import { notFound } from "next/navigation";
 import { isLocale, locales } from "@/i18n";
+import { themeInitScript } from "@/constants/theme";
 
 const monaSans = Mona_Sans({
   variable: "--font-mona-sans",
@@ -245,9 +246,9 @@ export default async function RootLayout({
   if (!isLocale(lang)) notFound();
 
   return (
-    <html lang={lang} data-theme="dark" data-scroll-behavior="smooth" className={monaSans.variable} suppressHydrationWarning>
+    <html lang={lang} data-theme="light" data-scroll-behavior="smooth" className={monaSans.variable} suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: `(function(){try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark'){document.documentElement.setAttribute('data-theme',t)}else{var d=window.matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',d)}}catch(e){}})()` }} />
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="theme-color" content="#000000" />
         <meta name="msapplication-TileColor" content="#000000" />
