@@ -38,4 +38,8 @@ export function proxy(request: NextRequest) {
   if (pathname === '/resume' || pathname.startsWith('/projects/')) {
     return NextResponse.redirect(new URL(`/${defaultLocale}${pathname}${search}`, request.url), 301);
   }
+
+  // Any other unprefixed URL: serve it under the visitor's language (same URL, still a 404),
+  // so the visitor gets the site's own 404 page with navbar and footer
+  return NextResponse.rewrite(new URL(`/${preferredLocale(request)}${pathname}${search}`, request.url));
 }

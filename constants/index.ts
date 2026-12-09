@@ -420,6 +420,7 @@ const translations = {
     common: {
       notFoundTitle: "404",
       notFoundText: "Page not found",
+      notFoundHint: "This page doesn't exist or has been moved. Head back home to explore my projects and services.",
       backHome: "Return home",
       errorTitle: "Something went wrong!",
       retry: "Try again",
@@ -549,6 +550,7 @@ const translations = {
     common: {
       notFoundTitle: "404",
       notFoundText: "Page introuvable",
+      notFoundHint: "Cette page n'existe pas ou a été déplacée. Retournez à l'accueil pour découvrir mes projets et mes services.",
       backHome: "Retour à l'accueil",
       errorTitle: "Une erreur est survenue !",
       retry: "Réessayer",

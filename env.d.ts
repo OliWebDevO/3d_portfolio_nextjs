@@ -224,6 +224,7 @@ interface CtaTranslations {
 interface CommonTranslations {
   notFoundTitle: string;
   notFoundText: string;
+  notFoundHint: string;
   backHome: string;
   errorTitle: string;
   retry: string;

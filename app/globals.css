@@ -393,6 +393,19 @@ section {
     color: var(--color-text-muted);
   }
 
+  /* 404 page: centred column inside the detail-hero frame */
+  .not-found {
+    @apply justify-center text-center;
+  }
+  .not-found__content {
+    @apply flex flex-col items-center gap-6;
+  }
+  .not-found__code {
+    @apply font-bold leading-none;
+    font-size: clamp(6rem, 4rem + 10vw, 12rem);
+    color: var(--color-text-muted);
+  }
+
   /* Price of a service page: gradient crest + caption + amount */
   .price-badge {
     @apply inline-flex items-center gap-4 self-start rounded-2xl border px-5 py-4;
