@@ -1024,7 +1024,7 @@ const NavBar = () => {
                                 <div className="absolute -left-[9999px]" aria-hidden="true">
                                     <input
                                         type="text"
-                                        name="website"
+                                        name="hp_extra"
                                         tabIndex={-1}
                                         autoComplete="off"
                                         value={honeypot}
@@ -1213,7 +1213,7 @@ const NavBar = () => {
                                 <div className="absolute -left-[9999px]" aria-hidden="true">
                                     <input
                                         type="text"
-                                        name="website"
+                                        name="hp_extra"
                                         tabIndex={-1}
                                         autoComplete="off"
                                         value={honeypot}
