@@ -68,7 +68,7 @@ const NavBar = () => {
     const [desktopContactOpen, setDesktopContactOpen] = useState(false)
 
     // Contact form state
-    const [contactForm, setContactForm] = useState({ name: '', subject: '', message: '' })
+    const [contactForm, setContactForm] = useState({ name: '', email: '', subject: '', message: '' })
     const [honeypot, setHoneypot] = useState('')
     const [contactLoading, setContactLoading] = useState(false)
     const mobileContactRef = useRef(false)
@@ -269,7 +269,7 @@ const NavBar = () => {
     const handleContactSubmit = async (e: FormEvent<HTMLFormElement>) => {
         e.preventDefault()
         if (honeypot) {
-            setContactForm({ name: '', subject: '', message: '' })
+            setContactForm({ name: '', email: '', subject: '', message: '' })
             return
         }
         setContactLoading(true)
@@ -280,7 +280,7 @@ const NavBar = () => {
                 body: JSON.stringify(contactForm),
             })
             if (!response.ok) throw new Error('Failed to send')
-            setContactForm({ name: '', subject: '', message: '' })
+            setContactForm({ name: '', email: '', subject: '', message: '' })
             if (mobileContactRef.current) {
                 playMobileSuccess()
             } else {
@@ -1037,8 +1037,23 @@ const NavBar = () => {
                                     <input
                                         type="text"
                                         id="m-name"
+                                        autoComplete="name"
                                         name="name"
                                         value={contactForm.name}
+                                        onChange={handleContactChange}
+                                        required
+                                    />
+                                </div>
+
+                                {/* Same class as the name field: animates with it */}
+                                <div className="mobile-field-1">
+                                    <label htmlFor="m-email">{t.contact.email}</label>
+                                    <input
+                                        type="email"
+                                        id="m-email"
+                                        name="email"
+                                        autoComplete="email"
+                                        value={contactForm.email}
                                         onChange={handleContactChange}
                                         required
                                     />
@@ -1211,8 +1226,23 @@ const NavBar = () => {
                                     <input
                                         type="text"
                                         id="nav-name"
+                                        autoComplete="name"
                                         name="name"
                                         value={contactForm.name}
+                                        onChange={handleContactChange}
+                                        required
+                                    />
+                                </div>
+
+                                {/* Same class as the name field: animates with it */}
+                                <div className="desktop-field-1">
+                                    <label htmlFor="nav-email">{t.contact.email}</label>
+                                    <input
+                                        type="email"
+                                        id="nav-email"
+                                        name="email"
+                                        autoComplete="email"
+                                        value={contactForm.email}
                                         onChange={handleContactChange}
                                         required
                                     />

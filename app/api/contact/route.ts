@@ -7,12 +7,18 @@ const escapeHtml = (value: string) =>
 export async function POST(request: NextRequest) {
   try {
     const body = await request.json();
-    const { name, subject, message } = body;
+    const { name, email, subject, message } = body;
 
     // Validate input
-    if (!name || !subject || !message) {
+    if (!name || !email || !subject || !message) {
       return NextResponse.json(
         { error: 'Missing required fields' },
+        { status: 400 }
+      );
+    }
+    if (typeof email !== 'string' || email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      return NextResponse.json(
+        { error: 'Invalid email' },
         { status: 400 }
       );
     }
@@ -32,11 +38,13 @@ export async function POST(request: NextRequest) {
     await transporter.sendMail({
       from: `"Portfolio Contact" <${process.env.SMTP_USER}>`,
       to: process.env.SMTP_USER,
+      replyTo: { name, address: email },
       subject: `[${subject}] Contact from ${name}`,
-      text: `Name: ${name}\nSubject: ${subject}\n\nMessage:\n${message}`,
+      text: `Name: ${name}\nEmail: ${email}\nSubject: ${subject}\n\nMessage:\n${message}`,
       html: `
         <h2>New Contact Form Submission</h2>
         <p><strong>Name:</strong> ${escapeHtml(name)}</p>
+        <p><strong>Email:</strong> ${escapeHtml(email)}</p>
         <p><strong>Subject:</strong> ${escapeHtml(subject)}</p>
         <hr>
         <p><strong>Message:</strong></p>

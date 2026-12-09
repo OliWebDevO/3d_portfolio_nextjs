@@ -377,6 +377,7 @@ const translations = {
       title: "Get in Touch",
       subtitle: "📬  Let's connect",
       name: "Name",
+      email: "Email",
       subject: "Subject",
       subjectPlaceholder: "Select a subject",
       scenarios: [
@@ -505,6 +506,7 @@ const translations = {
       title: "Contactez-moi",
       subtitle: "📬  Restons en contact",
       name: "Nom",
+      email: "E-mail",
       subject: "Sujet",
       subjectPlaceholder: "Sélectionnez un sujet",
       scenarios: [
