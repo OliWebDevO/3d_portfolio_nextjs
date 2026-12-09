@@ -264,7 +264,7 @@ section {
       @apply hidden lg:flex items-center;
 
       ul {
-        @apply flex space-x-8;
+        @apply flex space-x-8 xl:space-x-12;
 
         li {
           @apply relative;

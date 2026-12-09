@@ -47,6 +47,10 @@ const NavBar = () => {
     const line2Ref = useRef<HTMLSpanElement>(null)
     const line3Ref = useRef<HTMLSpanElement>(null)
     const langRef = useRef<HTMLDivElement>(null)
+    const mobileThemeRef = useRef<HTMLDivElement>(null)
+    // Mobile: EN/FR and the theme toggle hide on scroll (logo and burger stay); they slide out towards their own edge
+    const mobileExtras = () => [langRef.current, mobileThemeRef.current].filter((el): el is HTMLDivElement => !!el)
+    const slideOut = (_: number, el: Element) => (el === mobileThemeRef.current ? 24 : -24)
     const scrollStateRef = useRef<'visible' | 'burger-only'>('visible')
     const isProjectPageRef = useRef(false)
 
@@ -54,6 +58,7 @@ const NavBar = () => {
     const headerRef = useRef<HTMLElement>(null)
     const contactBtnRef = useRef<HTMLButtonElement>(null)
     const logoRef = useRef<HTMLAnchorElement>(null)
+    const mobileLogoRef = useRef<HTMLAnchorElement>(null)
     const desktopNavRef = useRef<HTMLElement>(null)
     const desktopLangRef = useRef<HTMLDivElement>(null)
     const desktopOverlayRef = useRef<HTMLDivElement>(null)
@@ -85,13 +90,13 @@ const NavBar = () => {
             if (isMobile() && !menuOpen) {
                 if (currentY > lastY && currentY > 80 && scrollStateRef.current === 'visible') {
                     // Scroll down past 80px: slide lang left
-                    gsap.to(langRef.current, {
-                        x: -100, opacity: 0, duration: 0.4, ease: "power3.inOut"
+                    gsap.to(mobileExtras(), {
+                        x: slideOut, opacity: 0, duration: 0.4, ease: "power3.inOut"
                     })
                     scrollStateRef.current = 'burger-only'
                 } else if (currentY <= 80 && scrollStateRef.current === 'burger-only') {
                     // Scroll back to top: bring lang back
-                    gsap.to(langRef.current, {
+                    gsap.to(mobileExtras(), {
                         x: 0, opacity: 1, duration: 0.3, ease: "power3.out"
                     })
                     scrollStateRef.current = 'visible'
@@ -125,14 +130,14 @@ const NavBar = () => {
                 if (bubblesPanelRef.current) gsap.set(bubblesPanelRef.current, { clearProps: 'all' })
                 const mBubbles = bubblesRef.current.filter(Boolean)
                 if (mBubbles.length > 0) gsap.set(mBubbles, { clearProps: 'all' })
-                if (langRef.current) gsap.set(langRef.current, { clearProps: 'visibility' })
+                gsap.set(mobileExtras(), { clearProps: 'visibility' })
                 if (mobileSuccessTlRef.current) {
                     mobileSuccessTlRef.current.kill()
                     mobileSuccessTlRef.current = null
                 }
                 // If scrolled past 80px, keep lang hidden
-                if (window.scrollY > 80 && langRef.current) {
-                    gsap.set(langRef.current, { x: -100, opacity: 0 })
+                if (window.scrollY > 80) {
+                    gsap.set(mobileExtras(), { x: slideOut, opacity: 0 })
                     scrollStateRef.current = 'burger-only'
                 }
                 // Navigate after animation completes
@@ -156,10 +161,17 @@ const NavBar = () => {
             0.2
         )
 
+        // Mobile logo: fades out, switches to the other theme's version (the blob inverts the background), fades back in
+        if (mobileLogoRef.current) {
+            tl.to(mobileLogoRef.current, { opacity: 0, duration: 0.2 }, 0.1)
+            tl.set(mobileLogoRef.current, { attr: { 'data-inverted': 'true' } }, 0.3)
+            tl.to(mobileLogoRef.current, { opacity: 1, duration: 0.3 }, 1)
+        }
+
         // Lang switcher appears with first nav item (only if it was hidden)
-        if (langRef.current && scrollStateRef.current === 'burger-only') {
-            tl.fromTo(langRef.current,
-                { x: -100, opacity: 0 },
+        if (scrollStateRef.current === 'burger-only') {
+            tl.fromTo(mobileExtras(),
+                { x: slideOut, opacity: 0 },
                 { x: 0, opacity: 1, duration: 0.45, ease: "power3.out" },
                 0.5
             )
@@ -244,7 +256,7 @@ const NavBar = () => {
                         const items = menuItemsRef.current.filter(Boolean)
                         gsap.set(items, { visibility: 'hidden' })
                         if (bubblesPanelRef.current) gsap.set(bubblesPanelRef.current, { visibility: 'hidden' })
-                        if (langRef.current) gsap.set(langRef.current, { visibility: 'hidden' })
+                        gsap.set(mobileExtras(), { visibility: 'hidden' })
                         if (tlRef.current) {
                             tlRef.current.timeScale(1.8)
                             tlRef.current.reverse()
@@ -399,9 +411,7 @@ const NavBar = () => {
         if (bubbles.length > 0) {
             tl.to(bubbles, { opacity: 0, duration: 0.2, ease: "power3.in" }, 0)
         }
-        if (langRef.current) {
-            tl.to(langRef.current, { x: -100, opacity: 0, duration: 0.3, ease: "power3.in" }, 0)
-        }
+        tl.to(mobileExtras(), { x: slideOut, opacity: 0, duration: 0.3, ease: "power3.in" }, 0)
 
         // Show form
         tl.set('.mobile-contact-form', { display: 'flex' })
@@ -791,11 +801,31 @@ const NavBar = () => {
             <header ref={headerRef} className={`navbar ${scrolled ? 'scrolled' : 'not-scrolled'} ${isHomePage || isResumePage ? 'home' : ''} ${menuOpen || desktopContactOpen ? 'menu-open' : ''}`}>
                 <div className="inner">
                     {/* Mobile: Theme + EN/FR left, Burger right */}
-                    <div ref={langRef} className="md:hidden flex items-center gap-2">
-                        <ThemeToggle />
-                        <LanguageSwitcher />
+                    <div className="md:hidden flex items-center gap-4">
+                        <Link
+                            ref={mobileLogoRef}
+                            data-inverted="false"
+                            className="logo"
+                            href={base}
+                            onClick={(e) => {
+                                if (menuOpen) {
+                                    handleNavClick(e, base)
+                                } else if (isHomePage || isResumePage) {
+                                    e.preventDefault()
+                                    window.scrollTo({ top: 0, behavior: 'smooth' })
+                                }
+                            }}
+                        >
+                            <Image src="/images/my%20logo/ov-logo.svg" alt="Oliver Van Droogenbroeck" width={40} height={40} unoptimized loading="eager" className="logo-img logo-img--light" />
+                            <Image src="/images/my%20logo/ov-logo-dark.svg" alt="Oliver Van Droogenbroeck" width={40} height={40} unoptimized loading="eager" className="logo-img logo-img--dark" />
+                        </Link>
+                        <div ref={langRef}>
+                            <LanguageSwitcher />
+                        </div>
                     </div>
 
+                    {/* Desktop: logo + EN/FR on the left, so the nav links stay centred */}
+                    <div className="hidden md:flex items-center gap-6">
                     <Link
                         ref={logoRef}
                         data-inverted="false"
@@ -841,6 +871,10 @@ const NavBar = () => {
                             <Image src="/images/my%20logo/ov-logo-dark.svg" alt="Oliver Van Droogenbroeck" width={40} height={40} unoptimized loading="eager" className="logo-img logo-img--dark" />
                         </span>
                     </Link>
+                    <div ref={desktopLangRef}>
+                        <LanguageSwitcher />
+                    </div>
+                    </div>
                     <nav ref={desktopNavRef} className="desktop">
                         <ul>
                             {navLinks.filter(({link}) => link !== '#contact').map(({link, name}, i) => (
@@ -862,9 +896,6 @@ const NavBar = () => {
                         <div className="hidden md:block">
                             <ThemeToggle />
                         </div>
-                        <div ref={desktopLangRef} className="hidden md:block">
-                            <LanguageSwitcher />
-                        </div>
 
                         {/* Contact button — desktop only */}
                         <button
@@ -876,6 +907,11 @@ const NavBar = () => {
                                 <span>{desktopContactOpen ? (isFrench ? 'Retour' : 'Back') : 'Contact'}</span>
                             </div>
                         </button>
+
+                        {/* Theme toggle — mobile only, next to the burger */}
+                        <div ref={mobileThemeRef} className="md:hidden">
+                            <ThemeToggle />
+                        </div>
 
                         {/* Burger button — mobile only */}
                         <button
