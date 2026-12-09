@@ -1021,7 +1021,7 @@ const NavBar = () => {
                                 className="w-full flex flex-col gap-5"
                             >
                                 {/* Honeypot */}
-                                <div className="absolute -left-[9999px]" aria-hidden="true">
+                                <div className="hidden" aria-hidden="true">
                                     <input
                                         type="text"
                                         name="hp_extra"
@@ -1210,7 +1210,7 @@ const NavBar = () => {
                                 className="w-full flex flex-col gap-7"
                             >
                                 {/* Honeypot */}
-                                <div className="absolute -left-[9999px]" aria-hidden="true">
+                                <div className="hidden" aria-hidden="true">
                                     <input
                                         type="text"
                                         name="hp_extra"
