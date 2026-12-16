@@ -250,6 +250,33 @@ section {
       @apply bg-transparent translate-y-0 z-[110];
     }
 
+    /* Desktop: frosted glass once scrolled (blur only, no tint), like the Félix Zurstrassen site.
+       On a pseudo-element, behind the links */
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+      opacity: 0;
+    }
+    @media (min-width: 1024px) {
+      &.scrolled,
+      &.scrolled.home {
+        background-color: transparent;
+      }
+      &.scrolled:not(.menu-open)::before {
+        opacity: 1;
+      }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      &::before {
+        transition: opacity 0.4s ease;
+      }
+    }
+
     .inner {
       @apply mx-auto flex items-center justify-between ;
     }
