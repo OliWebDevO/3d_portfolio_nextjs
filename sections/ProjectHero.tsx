@@ -9,6 +9,7 @@ import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import ProjectButton from "@/components/ProjectButton";
+import AutoplayVideo, { projectVideos } from "@/components/AutoplayVideo";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -60,18 +61,30 @@ export default function ProjectHero({ slug: staticSlug }: { slug?: string }) {
     <>
     <section className="detail-hero">
       <div className="detail-hero__layout">
-        <div className="detail-hero__media" style={{ background: project.bg }}>
-          <Image
-            src={project.image}
-            alt={project.title}
-            width={1200}
-            height={800}
-            quality={80}
-            sizes="(min-width: 1280px) 55vw, 100vw"
-            loading="lazy"
-            className="rounded-xl card-border card-inverted card-frame p-5 block"
-          />
-        </div>
+        {/* Félix / Nasirian: the recorded header video plays over the image, like on the home page */}
+        <AutoplayVideo
+          name={projectVideos[project.slug]}
+          variant="desktop"
+          className="absolute inset-[21px] w-[calc(100%-42px)] h-[calc(100%-42px)] object-cover"
+          toggleClassName="top-8 right-8"
+        >
+          {(video, toggle) => (
+            <div className="detail-hero__media relative" style={{ background: project.bg }}>
+              <Image
+                src={project.image}
+                alt={project.title}
+                width={1200}
+                height={800}
+                quality={80}
+                sizes="(min-width: 1280px) 55vw, 100vw"
+                loading="lazy"
+                className="rounded-xl card-border card-inverted card-frame p-5 block"
+              />
+              {video}
+              {toggle}
+            </div>
+          )}
+        </AutoplayVideo>
         <div className="detail-hero__content">
           <div className="tech-logos flex gap-4">
             {project.techLogos && project.techLogos.map((logo, idx) => (
