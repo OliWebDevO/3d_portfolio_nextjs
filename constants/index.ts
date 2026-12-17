@@ -95,7 +95,7 @@ const processSteps = {
       number: 2,
       title: "Proposal & Quote",
       shortTitle: "Quote",
-      review: "Based on our exchange, I put together a detailed proposal that outlines the approach, timeline, and pricing — no surprises, everything transparent from day one.",
+      review: "Based on our exchange, I put together a detailed proposal that outlines the approach, timeline, and pricing: no surprises, everything transparent from day one.",
       checkpoints: [
         "Every aspect of the project is defined and validated together",
         "Clear timeline with key milestones",
@@ -131,7 +131,7 @@ const processSteps = {
       number: 5,
       title: "Testing & Revisions",
       shortTitle: "Testing",
-      review: "Every detail is tested — performance, responsiveness, SEO. Your feedback is actively integrated to make sure the result matches your expectations.",
+      review: "Every detail is tested: performance, responsiveness, SEO. Your feedback is actively integrated to make sure the result matches your expectations.",
       checkpoints: [
         "Cross-browser and cross-device testing",
         "Performance optimization and SEO audit",
@@ -143,7 +143,7 @@ const processSteps = {
       number: 6,
       title: "Deployment",
       shortTitle: "Deployment",
-      review: "Your site goes live. I handle the full deployment process so you can focus on what matters — your business.",
+      review: "Your site goes live. I handle the full deployment process so you can focus on what matters: your business.",
       checkpoints: [
         "Deployment and domain/hosting setup",
         "SSL certificate and security configuration",
@@ -181,7 +181,7 @@ const processSteps = {
       number: 2,
       title: "Proposition & Devis",
       shortTitle: "Devis",
-      review: "Sur base de notre échange, je prépare une proposition détaillée avec l'approche, le planning et le tarif — pas de surprises, tout est transparent dès le départ.",
+      review: "Sur base de notre échange, je prépare une proposition détaillée avec l'approche, le planning et le tarif : pas de surprises, tout est transparent dès le départ.",
       checkpoints: [
         "Chaque aspect du projet est défini et validé ensemble",
         "Planning clair avec jalons clés",
@@ -217,7 +217,7 @@ const processSteps = {
       number: 5,
       title: "Tests & Révisions",
       shortTitle: "Tests",
-      review: "Chaque détail est testé — performance, responsive, SEO. Vos retours sont activement intégrés pour que le résultat corresponde parfaitement à vos attentes.",
+      review: "Chaque détail est testé : performance, responsive, SEO. Vos retours sont activement intégrés pour que le résultat corresponde parfaitement à vos attentes.",
       checkpoints: [
         "Tests multi-navigateurs et multi-appareils",
         "Optimisation des performances et audit SEO",
@@ -229,7 +229,7 @@ const processSteps = {
       number: 6,
       title: "Déploiement",
       shortTitle: "Déploiement",
-      review: "Votre site est en ligne. Je gère le déploiement complet pour que vous puissiez vous concentrer sur l'essentiel — votre activité.",
+      review: "Votre site est en ligne. Je gère le déploiement complet pour que vous puissiez vous concentrer sur l'essentiel : votre activité.",
       checkpoints: [
         "Configuration domaine et hébergement",
         "Certificat SSL et configuration sécurité",
@@ -1308,7 +1308,7 @@ const projectDetailsCards = {
           title: "Félix Zurstrassen: A Jazz Musician's Home Online",
           details: [
             "Félix Zurstrassen is a Belgian electric bassist, double bassist, and composer, bandleader of the NOVA project and a sought-after sideman in jazz and pop.",
-            "The brief: replace his self-built Jimdo site with a modern, mobile-first website he can update himself — photos, texts, news, concerts — without any subscription.",
+            "The brief: replace his self-built Jimdo site with a modern, mobile-first website he can update himself, without any subscription: photos, texts, news, concerts.",
             "The site is fully bilingual (English / French) and brings together his biography, discography, media, tour dates, and press coverage.",
           ],
         },
@@ -1343,7 +1343,7 @@ const projectDetailsCards = {
           title: "Nasirian Gallery: A Framing Atelier, Reimagined Online",
           details: [
             "Nasirian Gallery & Framing is a Brussels atelier specialized in custom framing, based on rue du Bailli in Ixelles, where every artwork, photo, and poster is sublimated with precision and passion.",
-            "The brief: a bold, modern, high-impact showcase site that feels as crafted as the framing itself — built to draw visitors in and let the work breathe.",
+            "The brief: a bold, modern, high-impact showcase site that feels as crafted as the framing itself: built to draw visitors in and let the work breathe.",
             "This showcase is phase one of a larger vision: an online store and a custom management app will follow to handle quotes, orders, and the gallery's day-to-day.",
           ],
         },
@@ -1363,7 +1363,7 @@ const projectDetailsCards = {
           title: "GSAP Animations & Custom WordPress Theme",
           details: [
             "Rich GSAP and ScrollTrigger animations drive scroll reveals, transitions, and micro-interactions that bring the atelier's universe to life.",
-            "Built as a fully custom WordPress theme, the site lets the client edit galleries, services, and content autonomously — no developer needed.",
+            "Built as a fully custom WordPress theme, the site lets the client edit galleries, services, and content autonomously. No developer needed.",
             "Now live at nasiriangallery.com, the site lays the foundation for the upcoming e-commerce store and management application.",
           ],
         },
@@ -1524,7 +1524,7 @@ const projectDetailsCards = {
           title: "An Artist's Universe, Brought Online",
           details: [
             "Annick Van Endert is a Brussels-based painter, sculptor, and tattoo artist whose work thrives on raw contrasts and bold expression.",
-            "The challenge : build a site that feels as vivid and textured as her art — a digital space that draws visitors in and lets the work speak for itself.",
+            "The challenge : build a site that feels as vivid and textured as her art: a digital space that draws visitors in and lets the work speak for itself.",
           ],
         },
         {
@@ -1533,7 +1533,7 @@ const projectDetailsCards = {
           title: "Designed to Let the Art Shine",
           details: [
             "Every layout decision serves one goal : put the artwork front and center. Clean compositions, fluid transitions, and full-bleed galleries create a cinematic browsing experience across paintings, sculptures, and tattoo art.",
-            "Built on WordPress with a fully custom theme, Annick updates her galleries, adds new pieces, and manages content on her own — no developer needed.",
+            "Built on WordPress with a fully custom theme, Annick updates her galleries, adds new pieces, and manages content on her own. No developer needed.",
           ],
         },
         {
@@ -1593,7 +1593,7 @@ const projectDetailsCards = {
           title: "Félix Zurstrassen : la vitrine d'un musicien de jazz",
           details: [
             "Félix Zurstrassen est un bassiste, contrebassiste et compositeur belge, leader du projet NOVA et sideman recherché en jazz comme en pop.",
-            "Le brief : remplacer son site Jimdo fait maison par un site moderne, pensé mobile, qu'il peut mettre à jour lui-même — photos, textes, actualités, concerts — sans abonnement.",
+            "Le brief : remplacer son site Jimdo fait maison par un site moderne, pensé mobile, qu'il peut mettre à jour lui-même, sans abonnement : photos, textes, actualités, concerts.",
             "Le site est entièrement bilingue (anglais / français) et réunit biographie, discographie, médias, agenda des concerts et revue de presse.",
           ],
         },
@@ -1628,7 +1628,7 @@ const projectDetailsCards = {
           title: "Nasirian Gallery : Un atelier d'encadrement, réinventé en ligne",
           details: [
             "Nasirian Gallery & Framing est un atelier bruxellois spécialisé dans l'encadrement sur mesure, situé rue du Bailli à Ixelles, où chaque œuvre, photo et affiche est sublimée avec précision et passion.",
-            "Le brief : un site vitrine audacieux, moderne et percutant, aussi soigné que l'encadrement lui-même — pensé pour capter le visiteur et laisser respirer les œuvres.",
+            "Le brief : un site vitrine audacieux, moderne et percutant, aussi soigné que l'encadrement lui-même : pensé pour capter le visiteur et laisser respirer les œuvres.",
             "Cette vitrine n'est que la première étape d'une vision plus large : une boutique en ligne et une application de gestion sur mesure suivront pour gérer devis, commandes et le quotidien de la galerie.",
           ],
         },
@@ -1648,7 +1648,7 @@ const projectDetailsCards = {
           title: "Animations GSAP & thème WordPress sur mesure",
           details: [
             "De riches animations GSAP et ScrollTrigger orchestrent révélations au scroll, transitions et micro-interactions qui donnent vie à l'univers de l'atelier.",
-            "Développé comme un thème WordPress entièrement sur mesure, le site permet au client de modifier galeries, services et contenu en toute autonomie — sans développeur.",
+            "Développé comme un thème WordPress entièrement sur mesure, le site permet au client de modifier galeries, services et contenu en toute autonomie. Aucun développeur n'est nécessaire.",
             "Désormais en ligne sur nasiriangallery.com, le site pose les fondations du futur e-commerce et de l'application de gestion.",
           ],
         },
@@ -1809,7 +1809,7 @@ const projectDetailsCards = {
           title: "L'univers d'une artiste, mis en ligne",
           details: [
             "Annick Van Endert est une peintre, sculptrice et tatoueuse bruxelloise dont le travail vit de contrastes bruts et d'une expression sans compromis.",
-            "Le défi : créer un site aussi vivant et texturé que son art — un espace digital qui attire le visiteur et laisse les œuvres parler d'elles-mêmes.",
+            "Le défi : créer un site aussi vivant et texturé que son art : un espace digital qui attire le visiteur et laisse les œuvres parler d'elles-mêmes.",
           ],
         },
         {
@@ -1818,7 +1818,7 @@ const projectDetailsCards = {
           title: "Conçu pour sublimer les œuvres",
           details: [
             "Chaque choix de mise en page sert un seul objectif : mettre l'art au premier plan. Compositions épurées, transitions fluides et galeries plein écran créent une expérience de navigation cinématographique à travers peintures, sculptures et tatouages.",
-            "Construit sur WordPress avec un thème entièrement sur mesure, Annick met à jour ses galeries, ajoute de nouvelles pièces et gère son contenu en toute autonomie — sans intervention technique.",
+            "Construit sur WordPress avec un thème entièrement sur mesure, Annick met à jour ses galeries, ajoute de nouvelles pièces et gère son contenu en toute autonomie. Aucune intervention technique n'est nécessaire.",
           ],
         },
         {
