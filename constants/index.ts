@@ -357,7 +357,7 @@ const translations = {
       },
       annick: {
         title: "Annick Van Endert : Where Art Meets the Web",
-        description: "A bold, immersive showcase for a Brussels-based painter, sculptor, and tattoo artist."
+        description: "A bold, immersive showcase for a Brussels-based painter and sculptor."
       }
     },
     skills: {
@@ -487,7 +487,7 @@ const translations = {
       },
       annick: {
         title: "Annick Van Endert : Quand l'art rencontre le web",
-        description: "Une vitrine immersive pour une peintre, sculptrice et tatoueuse bruxelloise."
+        description: "Une vitrine immersive pour une peintre et sculptrice bruxelloise."
       }
     },
     skills: {
@@ -1092,7 +1092,7 @@ const projects = {
     {
       slug: "annick",
       title: "Annick Van Endert : Where Art Meets the Web",
-      description: "A bold, immersive showcase for a Brussels-based painter, sculptor, and tattoo artist.",
+      description: "A bold, immersive showcase for a Brussels-based painter and sculptor.",
       image: "/images/annick1.webp",
       link: "https://annickvanendert.com",
       techLogos: [
@@ -1205,7 +1205,7 @@ const projects = {
     {
       slug: "annick",
       title: "Annick Van Endert : Quand l'art rencontre le web",
-      description: "Une vitrine immersive pour une peintre, sculptrice et tatoueuse bruxelloise.",
+      description: "Une vitrine immersive pour une peintre et sculptrice bruxelloise.",
       image: "/images/annick1.webp",
       link: "https://annickvanendert.com",
       techLogos: [
@@ -1523,7 +1523,7 @@ const projectDetailsCards = {
           logoPath: "/images/Asset1.webp",
           title: "An Artist's Universe, Brought Online",
           details: [
-            "Annick Van Endert is a Brussels-based painter, sculptor, and tattoo artist whose work thrives on raw contrasts and bold expression.",
+            "Annick Van Endert is a Brussels-based painter and sculptor whose work thrives on raw contrasts and bold expression.",
             "The challenge : build a site that feels as vivid and textured as her art: a digital space that draws visitors in and lets the work speak for itself.",
           ],
         },
@@ -1532,7 +1532,7 @@ const projectDetailsCards = {
           logoPath: "/images/Asset2.webp",
           title: "Designed to Let the Art Shine",
           details: [
-            "Every layout decision serves one goal : put the artwork front and center. Clean compositions, fluid transitions, and full-bleed galleries create a cinematic browsing experience across paintings, sculptures, and tattoo art.",
+            "Every layout decision serves one goal : put the artwork front and center. Clean compositions, fluid transitions, and full-bleed galleries create a cinematic browsing experience across paintings and sculptures.",
             "Built on WordPress with a fully custom theme, Annick updates her galleries, adds new pieces, and manages content on her own. No developer needed.",
           ],
         },
@@ -1808,7 +1808,7 @@ const projectDetailsCards = {
           logoPath: "/images/Asset1.webp",
           title: "L'univers d'une artiste, mis en ligne",
           details: [
-            "Annick Van Endert est une peintre, sculptrice et tatoueuse bruxelloise dont le travail vit de contrastes bruts et d'une expression sans compromis.",
+            "Annick Van Endert est une peintre et sculptrice bruxelloise dont le travail vit de contrastes bruts et d'une expression sans compromis.",
             "Le défi : créer un site aussi vivant et texturé que son art : un espace digital qui attire le visiteur et laisse les œuvres parler d'elles-mêmes.",
           ],
         },
@@ -1817,7 +1817,7 @@ const projectDetailsCards = {
           logoPath: "/images/Asset2.webp",
           title: "Conçu pour sublimer les œuvres",
           details: [
-            "Chaque choix de mise en page sert un seul objectif : mettre l'art au premier plan. Compositions épurées, transitions fluides et galeries plein écran créent une expérience de navigation cinématographique à travers peintures, sculptures et tatouages.",
+            "Chaque choix de mise en page sert un seul objectif : mettre l'art au premier plan. Compositions épurées, transitions fluides et galeries plein écran créent une expérience de navigation cinématographique à travers peintures et sculptures.",
             "Construit sur WordPress avec un thème entièrement sur mesure, Annick met à jour ses galeries, ajoute de nouvelles pièces et gère son contenu en toute autonomie. Aucune intervention technique n'est nécessaire.",
           ],
         },
