@@ -60,6 +60,7 @@ interface ProjectType {
   bg: string;
   techLogos?: string[];
   link: string;
+  linkLabel?: string;
 }
 interface ProjectsType {
   en: ProjectType[];

@@ -357,7 +357,7 @@ const translations = {
       },
       annick: {
         title: "Annick Van Endert : Where Art Meets the Web",
-        description: "A bold, immersive showcase for a Brussels-based painter and sculptor."
+        description: "A custom WordPress website I designed and built for the artist Annick Van Endert.",
       }
     },
     skills: {
@@ -487,7 +487,7 @@ const translations = {
       },
       annick: {
         title: "Annick Van Endert : Quand l'art rencontre le web",
-        description: "Une vitrine immersive pour une peintre et sculptrice bruxelloise."
+        description: "Un site WordPress sur mesure que j'ai conçu et développé pour l'artiste Annick Van Endert.",
       }
     },
     skills: {
@@ -1092,9 +1092,10 @@ const projects = {
     {
       slug: "annick",
       title: "Annick Van Endert : Where Art Meets the Web",
-      description: "A bold, immersive showcase for a Brussels-based painter and sculptor.",
+      description: "A custom WordPress website I designed and built for the artist Annick Van Endert.",
       image: "/images/annick1.webp",
-      link: "https://annickvanendert.com",
+      link: "https://www.annickvanendert.com",
+      linkLabel: "Official website",
       techLogos: [
         "/images/logos/html.webp",
         "/images/logos/css.webp",
@@ -1205,9 +1206,10 @@ const projects = {
     {
       slug: "annick",
       title: "Annick Van Endert : Quand l'art rencontre le web",
-      description: "Une vitrine immersive pour une peintre et sculptrice bruxelloise.",
+      description: "Un site WordPress sur mesure que j'ai conçu et développé pour l'artiste Annick Van Endert.",
       image: "/images/annick1.webp",
-      link: "https://annickvanendert.com",
+      link: "https://www.annickvanendert.com",
+      linkLabel: "Site officiel",
       techLogos: [
         "/images/logos/html.webp",
         "/images/logos/css.webp",
@@ -1521,10 +1523,10 @@ const projectDetailsCards = {
         {
           imgPath: "/images/annick2.webp",
           logoPath: "/images/Asset1.webp",
-          title: "An Artist's Universe, Brought Online",
+          title: "A Custom Website for an Artist",
           details: [
-            "Annick Van Endert is a Brussels-based painter and sculptor whose work thrives on raw contrasts and bold expression.",
-            "The challenge : build a site that feels as vivid and textured as her art: a digital space that draws visitors in and lets the work speak for itself.",
+            "I designed and built the website of the artist Annick Van Endert, from the first mockup to the launch. Her work is presented on her official website, www.annickvanendert.com.",
+            "The challenge : build a site that feels as vivid and textured as her work: a digital space that draws visitors in and lets the art speak for itself.",
           ],
         },
         {
@@ -1806,10 +1808,10 @@ const projectDetailsCards = {
         {
           imgPath: "/images/annick2.webp",
           logoPath: "/images/Asset1.webp",
-          title: "L'univers d'une artiste, mis en ligne",
+          title: "Un site sur mesure pour une artiste",
           details: [
-            "Annick Van Endert est une peintre et sculptrice bruxelloise dont le travail vit de contrastes bruts et d'une expression sans compromis.",
-            "Le défi : créer un site aussi vivant et texturé que son art : un espace digital qui attire le visiteur et laisse les œuvres parler d'elles-mêmes.",
+            "J'ai conçu et développé le site de l'artiste Annick Van Endert, de la première maquette à la mise en ligne. Son travail est présenté sur son site officiel, www.annickvanendert.com.",
+            "Le défi : créer un site aussi vivant et texturé que ses œuvres : un espace digital qui attire le visiteur et laisse son travail parler de lui-même.",
           ],
         },
         {

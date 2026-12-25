@@ -101,7 +101,7 @@ export default function ProjectHero({ slug: staticSlug }: { slug?: string }) {
           </div>
           <h1 className="detail-hero__title">{project.title}</h1>
           <p className="detail-hero__desc">{project.description}</p>
-          <ProjectButton className="md:w-96 md:h-16 w-72 h-14" text={t.projectpage.visitProject} href={project.link}/>
+          <ProjectButton className="md:w-96 md:h-16 w-72 h-14" text={project.linkLabel ?? t.projectpage.visitProject} href={project.link}/>
         </div>
       </div>
     </section>
