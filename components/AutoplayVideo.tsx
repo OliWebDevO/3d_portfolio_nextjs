@@ -14,19 +14,17 @@ type Props = {
   variant: 'desktop' | 'mobile';
   className?: string;
   toggleClassName?: string;
-  /** Keep the video paused, e.g. while the slider is moving */
-  hold?: boolean;
   children: (video: ReactNode | null, toggle: ReactNode | null) => ReactNode;
 };
 
 /**
  * Muted looping video overlaid on the project image: it buffers when the visitor scrolls near it,
- * starts once the scroll has settled (starting a decoder mid-scroll drops frames), and fades in
- * once playing, so the (lazy, optimized) image stays the poster.
+ * first starts once the scroll has settled (starting a decoder mid-scroll drops frames), then keeps
+ * playing whenever any part of it is on screen. It fades in once playing, so the (lazy, optimized) image stays the poster.
  * Not rendered at all with reduced motion or Save-Data.
  * Render prop so the pause button can sit outside the card link (no button inside <a>).
  */
-export default function AutoplayVideo({ name, variant, className, toggleClassName, hold = false, children }: Props) {
+export default function AutoplayVideo({ name, variant, className, toggleClassName, children }: Props) {
   const { t } = useTranslation();
   const ref = useRef<HTMLVideoElement>(null);
   const [enabled, setEnabled] = useState(false);
@@ -44,7 +42,7 @@ export default function AutoplayVideo({ name, variant, className, toggleClassNam
 
   useEffect(() => {
     const v = ref.current;
-    if (!v || userPaused || hold) {
+    if (!v || userPaused) {
       v?.pause();
       return;
     }
@@ -58,20 +56,20 @@ export default function AutoplayVideo({ name, variant, className, toggleClassNam
     // Buffering waits for a first scroll, so the videos never weigh on the initial page load
     const onScroll = () => {
       if (near) v.preload = 'auto';
-      if (visible && v.paused) playWhenSettled();
+      if (visible && v.paused && v.currentTime === 0) playWhenSettled();
     };
     const nearIo = new IntersectionObserver(([entry]) => { near = entry.isIntersecting; }, { rootMargin: '75% 0px' });
     const io = new IntersectionObserver(
       ([entry]) => {
         visible = entry.isIntersecting;
         if (visible) {
-          playWhenSettled();
+          if (v.currentTime > 0) v.play().catch(() => {});
+          else playWhenSettled();
         } else {
           clearTimeout(timer);
           v.pause();
         }
-      },
-      { threshold: 0.25 }
+      }
     );
     nearIo.observe(v);
     io.observe(v);
@@ -83,7 +81,7 @@ export default function AutoplayVideo({ name, variant, className, toggleClassNam
       window.removeEventListener('scroll', onScroll);
       v.pause();
     };
-  }, [enabled, userPaused, hold]);
+  }, [enabled, userPaused]);
 
   if (!name || !enabled) return <>{children(null, null)}</>;
 

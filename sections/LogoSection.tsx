@@ -153,7 +153,7 @@ const LogoSection = ({ mode = "logos" }: { mode?: "logos" | "text" }) => {
     : [];
 
   return (
-    <section id={sectionId} className="section-padding md:pb-20 pb-10">
+    <section id={sectionId} className={`section-padding ${mode === "text" ? "" : "md:pb-20 pb-10"}`}>
       <TitleHeader title={title} sub={subtitle} />
       <div className="md:my-15 my-25 relative overflow-hidden">
         <div className="gradient-edge"></div>

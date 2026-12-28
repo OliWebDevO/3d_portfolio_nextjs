@@ -86,7 +86,7 @@ const ShowcaseSection = () => {
                             src={project.image}
                             alt={project.title}
                             width={1800}
-                            height={1200}
+                            height={980}
                             quality={80}
                             sizes="(max-width: 768px) 100vw, 60vw"
                             loading="lazy"
@@ -121,7 +121,7 @@ const ShowcaseSection = () => {
                       src={project.image}
                       alt={project.title}
                       width={600}
-                      height={400}
+                      height={327}
                       quality={80}
                       sizes="(max-width: 768px) 100vw, 40vw"
                       loading="lazy"

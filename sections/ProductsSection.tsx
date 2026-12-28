@@ -31,8 +31,10 @@ const ProductsSection = () => {
                 stagger: 0.2,
                 ease: "power2.inOut",
                 scrollTrigger: {
-                    trigger: '#products',
+                    // Starts with the Services title, so the cards are there when the menu link lands on it
+                    trigger: '#services',
                     start: 'top center',
+                    endTrigger: '#products',
                     toggleActions: "play reverse play reverse",
                 }
             }
@@ -40,7 +42,7 @@ const ProductsSection = () => {
     }, [])
 
   return (
-    <div id="products" className="flex-center padding-x-lg pb-10 md:pb-16">
+    <div id="products" className="flex-center padding-x-lg pb-20 md:pb-32">
         <div className="w-full h-full 3xl:px-20 2xl:px-10 xl:px-6">
             <div className="grid xl:grid-cols-3 md:grid-cols-2 grid-cols-1 gap-6">
                 {productCards.map((product, index) => (

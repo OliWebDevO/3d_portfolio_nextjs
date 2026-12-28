@@ -32,7 +32,6 @@ export default function Slider() {
   const [isMobile, setIsMobile] = useState<boolean>(
     () => typeof window !== 'undefined' && window.innerWidth < 768
   );
-  const [moving, setMoving] = useState(false);
   const slidesPerView = isMobile ? 1 : 2;
 
   // Responsive on resize — only react to width changes
@@ -74,10 +73,6 @@ export default function Slider() {
             nextEl: '.swiper-button-next-custom',
             prevEl: '.swiper-button-prev-custom',
           },
-          on: {
-            transitionStart: () => setMoving(true),
-            transitionEnd: () => setMoving(false),
-          },
         } as unknown as SwiperOptions);
       }
     });
@@ -85,7 +80,6 @@ export default function Slider() {
     return () => {
       destroyed = true;
       if (swiperInstance) swiperInstance.destroy();
-      setMoving(false);
     };
   }, [slidesPerView]);
 
@@ -134,7 +128,6 @@ export default function Slider() {
                     variant={isMobile ? 'mobile' : 'desktop'}
                     className="demo-material-image"
                     toggleClassName="top-20 left-4 md:top-4 md:left-auto md:right-4"
-                    hold={moving}
                   >
                     {(video, toggle) => (
                       <div className="swiper-material-content">
