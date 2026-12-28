@@ -82,7 +82,7 @@ const LogoSection = ({ mode = "logos" }: { mode?: "logos" | "text" }) => {
     isDownRef.current = true;
     startXRef.current = e.pageX;
     lastXRef.current = e.pageX;
-    lastTimeRef.current = performance.now();
+    lastTimeRef.current = e.timeStamp;
     velocityRef.current = 0;
     startProgressRef.current = tweenRef.current?.progress() || 0;
     tweenRef.current?.pause();
@@ -95,7 +95,7 @@ const LogoSection = ({ mode = "logos" }: { mode?: "logos" | "text" }) => {
     if (!isDownRef.current || !tweenRef.current || !boxRef.current) return;
     e.preventDefault();
 
-    const now = performance.now();
+    const now = e.timeStamp;
     const dt = now - lastTimeRef.current;
     if (dt > 0) {
       velocityRef.current = (e.pageX - lastXRef.current) / dt;
