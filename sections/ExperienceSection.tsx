@@ -60,7 +60,7 @@ const ExperienceSection = () => {
     });
 
     // Deferred refresh: recalculate positions after hash navigation (#hero) settles
-    const timeoutId = setTimeout(() => ScrollTrigger.refresh(), 200);
+    const timeoutId = setTimeout(() => ScrollTrigger.refresh(true), 200);
     return () => clearTimeout(timeoutId);
   }, { scope: sectionRef, dependencies: [locale], revertOnUpdate: true });
 

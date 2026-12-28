@@ -701,10 +701,29 @@ const NavBar = () => {
     }, [desktopContactOpen, menuOpen, toggleDesktopContact, toggleMenu, showMobileContact])
 
     const forceScrollTo = (hash: string) => {
-        const el = document.querySelector(hash)
-        if (el) {
-            el.scrollIntoView({ behavior: 'smooth' })
+        const scroll = () => document.querySelector(hash)?.scrollIntoView({ behavior: 'smooth' })
+        scroll()
+
+        // While the page is still loading, the scroll can be cancelled or the section can move:
+        // each time it stops, resume if the section is not in place, unless the visitor took over
+        const userEvents = ['wheel', 'touchstart', 'keydown', 'pointerdown']
+        const deadline = Date.now() + 6000
+        let lastY = -1
+        const stop = () => {
+            clearInterval(timer)
+            userEvents.forEach((name) => window.removeEventListener(name, stop))
         }
+        const timer = setInterval(() => {
+            const moving = window.scrollY !== lastY
+            lastY = window.scrollY
+            if (moving) return
+            const el = document.querySelector(hash)
+            const margin = el ? parseFloat(getComputedStyle(el).scrollMarginTop) || 0 : 0
+            const inPlace = el && Math.abs(el.getBoundingClientRect().top - margin) < 4
+            if (inPlace || Date.now() > deadline) return stop()
+            scroll()
+        }, 200)
+        userEvents.forEach((name) => window.addEventListener(name, stop, { passive: true }))
     }
 
     const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, link: string) => {
@@ -791,7 +810,7 @@ const NavBar = () => {
 
     const path = pathname?.replace(new RegExp(`^/${locale}(?=/|$)`), '') || '/'
     const isProjectPage = /^\/(projects|services)\//.test(path)
-    isProjectPageRef.current = !!isProjectPage
+    useEffect(() => { isProjectPageRef.current = isProjectPage }, [isProjectPage])
     const isHomePage = path === '/'
     const isResumePage = path === '/resume'
     const navLinks = isResumePage ? resumeNavLinks : homeNavLinks

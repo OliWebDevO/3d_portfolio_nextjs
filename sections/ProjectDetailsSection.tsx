@@ -75,7 +75,7 @@ const ProjectDetailsSection = ({ slug: staticSlug, cards }: { slug?: string; car
             })
         })
 
-        const timeoutId = setTimeout(() => ScrollTrigger.refresh(), 200);
+        const timeoutId = setTimeout(() => ScrollTrigger.refresh(true), 200);
         return () => clearTimeout(timeoutId);
     }, { scope: sectionRef, dependencies: [details], revertOnUpdate: true })
 

@@ -87,7 +87,7 @@ const ImageRect = () => {
 
     // Refresh ScrollTrigger positions when component appears/disappears
     useEffect(() => {
-        const id = setTimeout(() => ScrollTrigger.refresh(), 100);
+        const id = setTimeout(() => ScrollTrigger.refresh(true), 100);
         return () => clearTimeout(id);
     }, [isDark]);
 

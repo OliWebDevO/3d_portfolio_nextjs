@@ -55,13 +55,6 @@
   width: calc(100% - 32px);
   max-width: 88vw;
 }
-/* Desktop: fills the screen below the "Projets" title (192px) plus the gap before the next title
-   (160px), so that next title stays below the fold. Capped by width to keep a landscape format. */
-@media (min-width: 1024px) {
-  .swiper-material {
-    height: max(45svh, min(100svh - 340px, 60vw));
-  }
-}
 .demo-material-media {
   position: absolute;
   inset: 0;

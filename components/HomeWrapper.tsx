@@ -6,7 +6,8 @@ import ImageRect from "@/components/ImageRect";
 
 const Slider = dynamic(() => import("@/components/models/MaterialUiSlider/Slider"), {
   ssr: false,
-  loading: () => <div style={{ minHeight: "80svh" }} />,
+  // Same id as the real section, so the "Projets" link works before the slider is loaded
+  loading: () => <section id="work" style={{ minHeight: "80svh" }} />,
 });
 const ShowcaseSection = dynamic(() => import("@/sections/ShowcaseSection"), {
   loading: () => <div style={{ minHeight: "100svh" }} />,

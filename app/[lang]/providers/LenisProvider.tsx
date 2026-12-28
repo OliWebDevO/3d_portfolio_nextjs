@@ -1,5 +1,6 @@
 'use client'
 import { useEffect, useRef } from "react"
+import { usePathname } from "next/navigation"
 import Lenis from "lenis"
 import gsap from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
@@ -8,22 +9,39 @@ gsap.registerPlugin(ScrollTrigger)
 
 export default function LenisProvider({ children }: { children: React.ReactNode }) {
   const lenisRef = useRef<Lenis | null>(null)
+  const pathname = usePathname()
 
   useEffect(() => {
     // Links like /fr#work (e.g. in emails): the target section is rendered client-side and
     // Lenis owns the scroll, so the browser's native anchor jump never happens. Wait for the
-    // section, let ScrollTrigger settle, then scroll to it.
+    // section, let ScrollTrigger settle, then scroll to it. Runs on each page change too: menu links
+    // from a project page go to the home page + hash.
     let hashTimer: ReturnType<typeof setTimeout> | undefined
+    const userEvents = ['wheel', 'touchstart', 'keydown', 'pointerdown']
+    const cancel = () => {
+      clearTimeout(hashTimer)
+      userEvents.forEach((name) => window.removeEventListener(name, cancel))
+    }
     const hash = window.location.hash.slice(1)
     if (hash) {
       const started = Date.now()
+      const id = decodeURIComponent(hash)
+      const jump = () => {
+        const target = document.getElementById(id)
+        if (!target) return
+        // Lenis ignores scroll-margin
+        const margin = parseFloat(getComputedStyle(target).scrollMarginTop) || 0
+        if (lenisRef.current) lenisRef.current.scrollTo(target, { immediate: true, offset: -margin })
+        else target.scrollIntoView()
+      }
       const findTarget = () => {
-        const target = document.getElementById(decodeURIComponent(hash))
-        if (target) {
+        if (document.getElementById(id)) {
           hashTimer = setTimeout(() => {
             ScrollTrigger.refresh()
-            if (lenisRef.current) lenisRef.current.scrollTo(target, { immediate: true })
-            else target.scrollIntoView()
+            jump()
+            // The page can still grow above the section: adjust once, unless the visitor scrolls
+            hashTimer = setTimeout(jump, 1200)
+            userEvents.forEach((name) => window.addEventListener(name, cancel, { passive: true }))
           }, 800)
         } else if (Date.now() - started < 6000) {
           hashTimer = setTimeout(findTarget, 100)
@@ -31,9 +49,12 @@ export default function LenisProvider({ children }: { children: React.ReactNode 
       }
       findTarget()
     }
+    return cancel
+  }, [pathname])
 
+  useEffect(() => {
     // Disable Lenis on mobile - native scroll works fine and saves CPU
-    if (window.innerWidth < 768) return () => clearTimeout(hashTimer);
+    if (window.innerWidth < 768) return;
 
     const lenis = new Lenis({
       lerp: 0.12,
@@ -56,7 +77,9 @@ export default function LenisProvider({ children }: { children: React.ReactNode 
       clearTimeout(refreshTimeout)
       refreshTimeout = setTimeout(() => {
         lenis.resize()
-        ScrollTrigger.refresh()
+        // Safe mode: waits for the end of a scroll in progress. A plain refresh jumps to 0 and back,
+        // which makes the browser cancel the smooth scroll started by a menu link
+        ScrollTrigger.refresh(true)
       }, 150)
     }
 
@@ -87,7 +110,6 @@ export default function LenisProvider({ children }: { children: React.ReactNode 
 
     // Cleanup
     return () => {
-      clearTimeout(hashTimer)
       clearTimeout(refreshTimeout)
       timeouts.forEach(clearTimeout)
       gsap.ticker.remove(lenis.raf)
