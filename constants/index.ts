@@ -20,7 +20,6 @@ const homeNavLinks = {
   en: [
     { name: "Work", link: "#work" },
     { name: "Services", link: "#services" },
-    { name: "Products", link: "#products" },
     { name: "Steps", link: "#process" },
     { name: "FAQ", link: "#faq" },
     { name: "Contact", link: "#contact" },
@@ -28,7 +27,6 @@ const homeNavLinks = {
   fr: [
     { name: "Projets", link: "#work" },
     { name: "Services", link: "#services" },
-    { name: "Produits", link: "#products" },
     { name: "Étapes", link: "#process" },
     { name: "FAQ", link: "#faq" },
     { name: "Contact", link: "#contact" },
@@ -408,8 +406,6 @@ const translations = {
         subtitle: "🔄 How we work together",
       },
       products: {
-        title: "Products",
-        subtitle: "📦 What I build",
         more: "Explore the service",
       },
       faq: {
@@ -538,8 +534,6 @@ const translations = {
         subtitle: "🔄 Comment on travaille ensemble",
       },
       products: {
-        title: "Produits",
-        subtitle: "📦 Ce que je construis",
         more: "Découvrir le service",
       },
       faq: {

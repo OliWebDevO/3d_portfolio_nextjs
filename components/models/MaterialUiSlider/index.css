@@ -55,6 +55,13 @@
   width: calc(100% - 32px);
   max-width: 88vw;
 }
+.demo-material-media {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
 .demo-material-image {
   position: absolute;
   left: 0%;
@@ -64,9 +71,6 @@
   object-fit: cover;
   display: block;
   border-radius: var(--swiper-material-slide-border-radius);
-  will-change: transform;
-  -webkit-backface-visibility: hidden;
-  backface-visibility: hidden;
 }
 .demo-material-label {
   position: absolute;
@@ -179,10 +183,9 @@
     contain: layout style;
   }
 
-  .demo-material-image {
+  .demo-material-media {
     will-change: auto;
     transform: translate3d(0, 0, 0);
-    object-fit: cover;
   }
 
   .swiper-button-prev-custom,

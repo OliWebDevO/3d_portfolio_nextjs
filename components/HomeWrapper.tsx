@@ -39,8 +39,8 @@ export default function HomeWrapper() {
         <Slider />
         <ShowcaseSection />
         <LogoSection mode="text" />
-        <FeatureCards variant="home" />
         <ProductsSection />
+        <FeatureCards variant="home" />
         <StepsSection />
         <ImageRect />
         <FAQSection />

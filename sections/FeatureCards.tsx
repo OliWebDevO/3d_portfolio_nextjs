@@ -26,7 +26,7 @@ const FeatureCards = ({ variant = "resume" }: { variant?: "resume" | "home" }) =
 
   return (
 
-    <div id={variant === "home" ? "services" : "skills"} className="w-full padding-x-lg md:pb-40 pb20">
+    <div id={variant === "home" ? undefined : "skills"} className="w-full padding-x-lg md:pb-40 pb20">
         <div className="mx-auto grid-3-cols 3xl:px-20 2xl:px-10 xl:px-6">
             {items.map((ability, index) => (
               <div

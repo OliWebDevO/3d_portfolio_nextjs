@@ -1,7 +1,6 @@
 'use client'
 import { useRef } from "react"
 import { useGSAP } from "@gsap/react"
-import TitleHeader from "../components/TitleHeader"
 import { gsap } from "gsap"
 import { useTranslation } from "@/hooks/useTranslation"
 import Image from "next/image"
@@ -41,10 +40,9 @@ const ProductsSection = () => {
     }, [])
 
   return (
-    <div id="products" className="flex-center section-padding">
-        <div className="w-full h-full 3xl:px-28 2xl:px-20 xl:px-12">
-            <TitleHeader title={t.home.products.title} sub={t.home.products.subtitle} />
-            <div className="grid xl:grid-cols-3 md:grid-cols-2 grid-cols-1 gap-6 mt-16 padding-x-lg">
+    <div id="products" className="flex-center padding-x-lg pb-10 md:pb-16">
+        <div className="w-full h-full 3xl:px-20 2xl:px-10 xl:px-6">
+            <div className="grid xl:grid-cols-3 md:grid-cols-2 grid-cols-1 gap-6">
                 {productCards.map((product, index) => (
                     <div
                         key={product.title}

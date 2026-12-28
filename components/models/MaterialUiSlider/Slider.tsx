@@ -16,8 +16,8 @@ import { useTranslation } from '@/hooks/useTranslation';
 import AutoplayVideo, { projectVideos } from '@/components/AutoplayVideo';
 
 const images = [
-  { src: '/images/felix/felix_cover.webp', mobileSrc: '/images/slider-mobile/felix.webp', label: 'Félix Zurstrassen', slug: 'felix-zurstrassen' },
-  { src: '/images/nasirian/nasirian_cover.webp', mobileSrc: '/images/slider-mobile/nasirian.webp', label: 'Nasirian Gallery', slug: 'nasirian' },
+  { src: '/images/felix/felix_cover_slider.webp', mobileSrc: '/images/slider-mobile/felix.webp', label: 'Félix Zurstrassen', slug: 'felix-zurstrassen' },
+  { src: '/images/nasirian/nasirian_cover_slider.webp', mobileSrc: '/images/slider-mobile/nasirian.webp', label: 'Nasirian Gallery', slug: 'nasirian' },
   { src: '/images/fanal_des_chats/fanal_home.webp', mobileSrc: '/images/slider-mobile/fanal.webp', label: 'Le Fanal des Chats', slug: 'fanal' },
   { src: '/images/annick1.webp', mobileSrc: '/images/slider-mobile/annick.webp', label: 'Annick', slug: 'annick' },
   { src: '/images/lenoyer1.webp', mobileSrc: '/images/slider-mobile/lenoyer.webp', label: 'Le Noyer', slug: 'lenoyer' },
@@ -32,6 +32,7 @@ export default function Slider() {
   const [isMobile, setIsMobile] = useState<boolean>(
     () => typeof window !== 'undefined' && window.innerWidth < 768
   );
+  const [moving, setMoving] = useState(false);
   const slidesPerView = isMobile ? 1 : 2;
 
   // Responsive on resize — only react to width changes
@@ -73,6 +74,10 @@ export default function Slider() {
             nextEl: '.swiper-button-next-custom',
             prevEl: '.swiper-button-prev-custom',
           },
+          on: {
+            transitionStart: () => setMoving(true),
+            transitionEnd: () => setMoving(false),
+          },
         } as unknown as SwiperOptions);
       }
     });
@@ -80,6 +85,7 @@ export default function Slider() {
     return () => {
       destroyed = true;
       if (swiperInstance) swiperInstance.destroy();
+      setMoving(false);
     };
   }, [slidesPerView]);
 
@@ -128,20 +134,22 @@ export default function Slider() {
                     variant={isMobile ? 'mobile' : 'desktop'}
                     className="demo-material-image"
                     toggleClassName="top-20 left-4 md:top-4 md:left-auto md:right-4"
-                    scale="1.25"
+                    hold={moving}
                   >
                     {(video, toggle) => (
                       <div className="swiper-material-content">
-                        <img
-                          className="demo-material-image"
-                          data-swiper-material-scale="1.25"
-                          src={isMobile && img.mobileSrc ? img.mobileSrc : img.src}
-                          alt={img.label}
-                          loading="lazy"
-                          decoding="async"
-                          draggable={false}
-                        />
-                        {video}
+                        {/* Image and video zoom together, in this one wrapper */}
+                        <div className="demo-material-media" data-swiper-material-scale="1.25">
+                          <img
+                            className="demo-material-image"
+                            src={isMobile && img.mobileSrc ? img.mobileSrc : img.src}
+                            alt={img.label}
+                            loading="lazy"
+                            decoding="async"
+                            draggable={false}
+                          />
+                          {video}
+                        </div>
                         <Link
                           href={`/${locale}/projects/${img.slug}`}
                           className="demo-material-label swiper-material-animate-opacity"
