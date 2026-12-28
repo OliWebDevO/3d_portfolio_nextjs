@@ -6,7 +6,7 @@ import { useTranslation } from "@/hooks/useTranslation";
 
 const FeatureCards = ({ variant = "resume" }: { variant?: "resume" | "home" }) => {
    const cardRefs = useRef<HTMLDivElement[]>([]);
-   const { abilities, homeAbilities } = useTranslation();
+   const { t, abilities, homeAbilities } = useTranslation();
 
    const items = variant === "home" ? homeAbilities : abilities;
 
@@ -27,6 +27,9 @@ const FeatureCards = ({ variant = "resume" }: { variant?: "resume" | "home" }) =
   return (
 
     <div id={variant === "home" ? undefined : "skills"} className="w-full padding-x-lg md:pb-40 pb20">
+        {variant === "home" && (
+          <h3 className="font-semibold text-2xl md:text-3xl text-center mb-8 md:mb-12">{t.home.services.featuresTitle}</h3>
+        )}
         <div className="mx-auto grid-3-cols 3xl:px-20 2xl:px-10 xl:px-6">
             {items.map((ability, index) => (
               <div

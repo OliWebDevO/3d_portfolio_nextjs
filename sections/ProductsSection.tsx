@@ -42,7 +42,7 @@ const ProductsSection = () => {
     }, [])
 
   return (
-    <div id="products" className="flex-center padding-x-lg pb-20 md:pb-32">
+    <div id="products" className="flex-center padding-x-lg pb-16 md:pb-24">
         <div className="w-full h-full 3xl:px-20 2xl:px-10 xl:px-6">
             <div className="grid xl:grid-cols-3 md:grid-cols-2 grid-cols-1 gap-6">
                 {productCards.map((product, index) => (

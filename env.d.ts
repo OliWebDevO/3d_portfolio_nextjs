@@ -111,7 +111,7 @@ interface ProductCardType {
 }
 
 interface HomeTranslations {
-  services: { title: string; subtitle: string };
+  services: { title: string; subtitle: string; featuresTitle: string };
   process: { title: string; subtitle: string };
   products: { more: string };
   faq: { title: string; subtitle: string };

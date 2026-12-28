@@ -465,9 +465,18 @@ section {
     @apply flex-none mt-0.5 size-7 rounded-lg flex items-center justify-center;
     color: #ffffff;
   }
-  .check-badge--0 { background-image: linear-gradient(135deg, #a78bfa, #3b1f7e); }
-  .check-badge--1 { background-image: linear-gradient(135deg, #e879a8, #6e1a3d); }
-  .check-badge--2 { background-image: linear-gradient(135deg, #38bdf8, #0c4a6e); }
+  .check-badge--0 {
+    background-image: linear-gradient(135deg, #a78bfa, #3b1f7e);
+    box-shadow: 0 6px 14px -4px rgba(167, 139, 250, 0.7);
+  }
+  .check-badge--1 {
+    background-image: linear-gradient(135deg, #e879a8, #6e1a3d);
+    box-shadow: 0 6px 14px -4px rgba(232, 121, 168, 0.7);
+  }
+  .check-badge--2 {
+    background-image: linear-gradient(135deg, #38bdf8, #0c4a6e);
+    box-shadow: 0 6px 14px -4px rgba(56, 189, 248, 0.7);
+  }
 
   .app-showcase {
     @apply w-full mt-0 px-5 md:px-20 py-10 md:py-20 flex items-center justify-center;

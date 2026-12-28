@@ -400,6 +400,7 @@ const translations = {
       services: {
         title: "Services",
         subtitle: "💡 What I bring to the table",
+        featuresTitle: "What sets my work apart",
       },
       process: {
         title: "Steps",
@@ -528,6 +529,7 @@ const translations = {
       services: {
         title: "Services",
         subtitle: "💡 Ce que j'apporte",
+        featuresTitle: "Ce qui fait la différence",
       },
       process: {
         title: "Étapes",
