@@ -18,9 +18,9 @@ type Props = {
 };
 
 /**
- * Muted looping video overlaid on the project image: it buffers when the visitor scrolls near it,
- * first starts once the scroll has settled (starting a decoder mid-scroll drops frames), then keeps
- * playing whenever any part of it is on screen. It fades in once playing, so the (lazy, optimized) image stays the poster.
+ * Muted looping video overlaid on the project image. It loads right after the page, starts before it
+ * scrolls into view (so it is already running on arrival) and pauses once far off screen. It fades in
+ * once playing, so the (lazy, optimized) image stays the poster.
  * Not rendered at all with reduced motion or Save-Data.
  * Render prop so the pause button can sit outside the card link (no button inside <a>).
  */
@@ -46,39 +46,30 @@ export default function AutoplayVideo({ name, variant, className, toggleClassNam
       v?.pause();
       return;
     }
-    let near = false;
-    let visible = false;
     let timer: ReturnType<typeof setTimeout> | undefined;
-    const playWhenSettled = () => {
-      clearTimeout(timer);
-      timer = setTimeout(() => v.play().catch(() => {}), 150);
-    };
-    // Buffering waits for a first scroll, so the videos never weigh on the initial page load
-    const onScroll = () => {
-      if (near) v.preload = 'auto';
-      if (visible && v.paused && v.currentTime === 0) playWhenSettled();
-    };
-    const nearIo = new IntersectionObserver(([entry]) => { near = entry.isIntersecting; }, { rootMargin: '75% 0px' });
-    const io = new IntersectionObserver(
-      ([entry]) => {
-        visible = entry.isIntersecting;
-        if (visible) {
-          if (v.currentTime > 0) v.play().catch(() => {});
-          else playWhenSettled();
-        } else {
-          clearTimeout(timer);
-          v.pause();
-        }
-      }
+    const nearby = { rootMargin: '75% 0px' };
+    // In the slider, buffer every video as soon as the slider is near, even on slides still hidden
+    const bufferIo = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) v.preload = 'auto';
+    }, nearby);
+    const playIo = new IntersectionObserver(
+      ([entry]) => (entry.isIntersecting ? v.play().catch(() => {}) : v.pause()),
+      nearby
     );
-    nearIo.observe(v);
-    io.observe(v);
-    window.addEventListener('scroll', onScroll, { passive: true });
+    // Wait for the page itself to be loaded, so the videos never slow down the first display
+    const start = () => {
+      timer = setTimeout(() => {
+        bufferIo.observe(v.closest('.swiper') ?? v);
+        playIo.observe(v);
+      }, 300);
+    };
+    if (document.readyState === 'complete') start();
+    else window.addEventListener('load', start, { once: true });
     return () => {
+      window.removeEventListener('load', start);
       clearTimeout(timer);
-      nearIo.disconnect();
-      io.disconnect();
-      window.removeEventListener('scroll', onScroll);
+      bufferIo.disconnect();
+      playIo.disconnect();
       v.pause();
     };
   }, [enabled, userPaused]);

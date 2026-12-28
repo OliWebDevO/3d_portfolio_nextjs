@@ -1,6 +1,7 @@
 'use client'
 import { useRef } from "react";
 import Image from "next/image";
+import TitleHeader from "@/components/TitleHeader";
 import { useTranslation } from "@/hooks/useTranslation";
 
 
@@ -28,7 +29,7 @@ const FeatureCards = ({ variant = "resume" }: { variant?: "resume" | "home" }) =
 
     <div id={variant === "home" ? undefined : "skills"} className={`w-full padding-x-lg ${variant === "home" ? "" : "md:pb-40 pb20"}`}>
         {variant === "home" && (
-          <h3 className="font-semibold text-2xl md:text-3xl text-center mb-12 md:mb-16">{t.home.services.featuresTitle}</h3>
+          <TitleHeader title={t.home.services.featuresTitle} cn="mb-12 md:mb-16" />
         )}
         <div className="mx-auto grid-3-cols 3xl:px-20 2xl:px-10 xl:px-6">
             {items.map((ability, index) => (
