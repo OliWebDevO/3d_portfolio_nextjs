@@ -153,13 +153,13 @@ const LogoSection = ({ mode = "logos" }: { mode?: "logos" | "text" }) => {
     : [];
 
   return (
-    <section id={sectionId} className={`section-padding ${mode === "text" ? "" : "md:pb-20 pb-10"}`}>
+    <section id={sectionId} className={mode === "text" ? "px-5 md:px-10 pt-10 md:pt-20 scroll-mt-10 md:scroll-mt-20" : "section-padding md:pb-20 pb-10"}>
       <TitleHeader title={title} sub={subtitle} />
       <div className="md:my-15 my-25 relative overflow-hidden">
         <div className="gradient-edge"></div>
         <div className="gradient-edge"></div>
         <div
-          className="marquee h-52 md:cursor-grab active:md:cursor-grabbing"
+          className={`marquee ${mode === "text" ? "h-32 md:h-40" : "h-52"} md:cursor-grab active:md:cursor-grabbing`}
           onPointerDown={handlePointerDown}
         >
           <div className="marquee-box md:gap-12 gap-5" ref={boxRef}>

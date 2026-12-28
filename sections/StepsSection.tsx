@@ -77,6 +77,16 @@ const StepsSection = ({ steps, title }: { steps?: StepType[]; title?: string } =
       }
     });
 
+    // The shifted content of the last step hangs below the section: reserve that height,
+    // so the space before the next title is the same as everywhere else
+    const lastContent = gsap.utils.toArray<HTMLElement>('.step-content').pop();
+    const section = sectionRef.current;
+    if (lastContent && section && window.innerWidth >= 1280) {
+      const revealY = Number(gsap.getProperty(lastContent.closest('.step-text'), 'y'));
+      const overflow = lastContent.getBoundingClientRect().bottom - revealY - section.getBoundingClientRect().bottom;
+      gsap.set(section, { paddingBottom: Math.max(0, overflow) });
+    }
+
     // Offset lines to start at first ball center and adjust height
     const firstCard = sectionRef.current?.querySelector('.step-card-wrapper') as HTMLElement;
     const stepsContainer = sectionRef.current?.querySelector('.step-line')?.parentElement as HTMLElement;
@@ -118,9 +128,9 @@ const StepsSection = ({ steps, title }: { steps?: StepType[]; title?: string } =
   }, { scope: sectionRef, dependencies: [locale], revertOnUpdate: true });
 
   return (
-    <section id="process" ref={sectionRef} className="w-full section-padding pb-44">
+    <section id="process" ref={sectionRef} className="w-full section-padding">
         <div className="w-full h-full md:px-20 px-5">
-            <TitleHeader title={title ?? t.home.process.title} sub={t.home.process.subtitle} cn="mb-28"/>
+            <TitleHeader title={title ?? t.home.process.title} sub={t.home.process.subtitle} cn="mb-12 md:mb-20 xl:mb-16"/>
             <div className="mt-3 relative">
                 <div className="relative z-50">
                     {/* Lines inside z-50 but outside space-y */}

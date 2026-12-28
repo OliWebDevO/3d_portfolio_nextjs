@@ -72,7 +72,7 @@ const FAQSection = ({ categories, title }: { categories?: FaqCategoryType[]; tit
     <div id="faq" className="flex-center section-padding">
       <div className="w-full h-full 3xl:px-28 2xl:px-20 xl:px-12">
         <TitleHeader title={title ?? t.home.faq.title} sub={t.home.faq.subtitle} />
-        <div className="mt-16 max-w-4xl mx-auto flex flex-col gap-10">
+        <div className="mt-12 md:mt-16 max-w-4xl mx-auto flex flex-col gap-10">
           {faqItems.map((category, catIdx) => (
             <div key={catIdx} className="faq-category">
               <h3 className="text-xl md:text-2xl font-semibold text-th-text mb-4 pl-1">

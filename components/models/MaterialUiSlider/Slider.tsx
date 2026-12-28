@@ -89,7 +89,7 @@ export default function Slider() {
           <TitleHeader
             title={t.slider.title}
             sub={t.slider.subtitle}
-            cn=' pt-20 pb-14'
+            cn='pt-20 pb-16'
           />
         </div>
       <div className="demo-slider">

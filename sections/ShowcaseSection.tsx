@@ -60,7 +60,7 @@ const ShowcaseSection = () => {
     ref={showcaseRef}
   >
         <div className="w-full  3xl:px-20 2xl:px-10 xl:px-6">
-          <TitleHeader title={t.showcase.title} sub={t.showcase.subtitle} cn='pt-20 pb-14' />
+          <TitleHeader title={t.showcase.title} sub={t.showcase.subtitle} cn='pt-10 md:pt-20 pb-12 md:pb-16' />
           <div className="showcaselayout xl:flex xl:gap-10 block">
             {/* LEFT : First two projects */}
             <div className="first-project-wrapper xl:w-[60%] w-full mb-10 xl:mb-0 flex flex-col gap-10">
